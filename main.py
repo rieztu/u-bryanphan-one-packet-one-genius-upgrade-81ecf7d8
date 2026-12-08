@@ -17,7 +17,16 @@ SENTENCE = (
 )
 
 
+MAX_CHARS = 180
+
+
 def main():
+    # The gate only accepts 1-180 characters of non-whitespace text, so
+    # refuse to write an entry that would be invalid instead of shipping it.
+    if not SENTENCE.strip() or len(SENTENCE) > MAX_CHARS:
+        raise SystemExit("entry sentence must be 1-180 characters")
+    if "\n" in SENTENCE:
+        raise SystemExit("entry sentence must be a single line")
     out_dir = (
         os.environ.get("MAKEFUN_OUTPUT_DIR")
         or os.environ.get("OUTPUT_DIR")
